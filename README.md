@@ -74,7 +74,7 @@ npm run serve       # страница и API на http://127.0.0.1:4176/
 
 Деплой идёт из CI (`wrangler deploy`, секреты репозитория `CLOUDFLARE_API_TOKEN` и `CLOUDFLARE_ACCOUNT_ID`). Если на машине настроен прокси, для локальных запусков добавьте `NO_PROXY=127.0.0.1,localhost`.
 
-Лицензия: MIT. Сделано с помощью Claude.
+Лицензия: MIT.
 
 ---
 
@@ -82,6 +82,6 @@ npm run serve       # страница и API на http://127.0.0.1:4176/
 
 **multiplayer-kit** is a small framework for authoritative-server multiplayer games on Cloudflare Durable Objects with hibernating WebSockets. A game is four pure functions (`init`, `parseAction`, `apply`, `view`); rooms, seats, token-based reconnection, move validation, an action log with seeded randomness and per-player views come for free. The demo ships **Battleship** (hidden information: the opponent's fleet never leaves the server until the game ends) and **Connect Four** — no server changes needed to add a game.
 
-Verified at three layers: pure game logic (property and metamorphic tests of the per-player view), the real built Worker under Miniflare with two WebSocket clients where every raw frame is scanned for leaks, and two browser tabs playing a full game in Playwright (also against the live deployment after each deploy). A deliberate leak in `view` makes four tests fail. Honest limits: the server operator can see everything (no end-to-end encryption), rate limits are per connection rather than per IP, hibernation itself cannot be exercised in Miniflare, no resign/timeouts, random fleet placement only. MIT licensed. Built with Claude.
+Verified at three layers: pure game logic (property and metamorphic tests of the per-player view), the real built Worker under Miniflare with two WebSocket clients where every raw frame is scanned for leaks, and two browser tabs playing a full game in Playwright (also against the live deployment after each deploy). A deliberate leak in `view` makes four tests fail. Honest limits: the server operator can see everything (no end-to-end encryption), rate limits are per connection rather than per IP, hibernation itself cannot be exercised in Miniflare, no resign/timeouts, random fleet placement only. MIT licensed.
 
 **Play:** https://multiplayer-kit.olegbelii4311.workers.dev/
